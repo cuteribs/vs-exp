@@ -188,7 +188,7 @@
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc -p .",
-    "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
+    "test": "node --test --experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON \"test/**/*.test.ts\"",
     "package": "vsce package --no-dependencies --baseContentUrl https://github.com/cuteribs/vs-exp/blob/HEAD/packages/vs-exp-dotnet --baseImagesUrl https://github.com/cuteribs/vs-exp/raw/HEAD/packages/vs-exp-dotnet"
   }
 }

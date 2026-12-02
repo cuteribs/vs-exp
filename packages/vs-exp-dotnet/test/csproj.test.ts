@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { defaultPackVersion, expandUserSecretsId, isTestProject, launchProfiles, targetFrameworks } from '../src/csproj.ts';
 
 test('targetFrameworks splits MSBuild property value', () => {
@@ -21,7 +22,7 @@ test('defaultPackVersion falls back Version -> VersionPrefix -> 1.0.0', () => {
 });
 
 test('expandUserSecretsId expands $(MSBuildProjectName)', () => {
-  assert.equal(expandUserSecretsId('$(MSBuildProjectName)', 'C:\\src\\My.Api\\My.Api.csproj'), 'My.Api');
+  assert.equal(expandUserSecretsId('$(MSBuildProjectName)', join('src', 'My.Api', 'My.Api.csproj')), 'My.Api');
   assert.equal(expandUserSecretsId('abc-123', 'x/y.csproj'), 'abc-123');
 });
 
