@@ -37,4 +37,5 @@
 
 ## 环境要求
 
-.NET SDK 8.0.200 或更高（`dotnet package search`）。
+- VS Code 1.108 或更高
+- .NET SDK 8.0.200 或更高（`dotnet package search`）

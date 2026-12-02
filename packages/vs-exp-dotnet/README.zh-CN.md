@@ -18,7 +18,7 @@
 | Clean | 删除 `bin/` 与 `obj/` |
 | Pack | `dotnet pack -c Release -p:PackageVersion=<输入>` |
 | Test | `dotnet test`（仅测试项目） |
-| NuGet | 打开 [VS Experience for NuGet](https://marketplace.visualstudio.com/items?itemName=vsexp-mock.vs-exp-nuget) |
+| NuGet | 打开 [VS Experience for NuGet](https://marketplace.visualstudio.com/items?itemName=Cuteribs.vs-exp-nuget) |
 | User Secrets | 打开 `secrets.json`，没有 `UserSecretsId` 时先初始化 |
 
 命令运行时状态栏显示进度与 **Stop** 按钮：
@@ -34,6 +34,7 @@
 
 ## 环境要求
 
+- VS Code 1.108 或更高
 - .NET SDK
 - **VS Experience for NuGet** 扩展（自动安装）
 - **Format** 需要 C# 格式化器（如 C# 扩展）

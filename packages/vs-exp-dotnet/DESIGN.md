@@ -5,8 +5,8 @@
 
 | | |
 |---|---|
-| Extension id | `vs-exp-dotnet` (publisher `vsexp-mock` — **TODO(publisher)**: replace before publishing, also in `extensionDependencies`) |
-| Dependencies | `extensionDependencies: ["vsexp-mock.vs-exp-nuget"]` — see [VS Experience for NuGet](../vs-exp-nuget/DESIGN.md); runtime npm deps: zero |
+| Extension id | `Cuteribs.vs-exp-dotnet` |
+| Dependencies | `extensionDependencies: ["Cuteribs.vs-exp-nuget"]` — see [VS Experience for NuGet](../vs-exp-nuget/DESIGN.md); runtime npm deps: zero |
 | Requirements | .NET SDK; *Format* needs a C# formatter (C# extension) |
 | Settings | none |
 
@@ -108,8 +108,8 @@ All `dotnet` commands go through `dotnet.ts`: background `spawn`, no terminal. s
 {
   "name": "vs-exp-dotnet",
   "displayName": "VS Experience for .NET",
-  "engines": { "vscode": "^1.90.0" },
-  "extensionDependencies": ["vsexp-mock.vs-exp-nuget"],
+  "engines": { "vscode": "^1.108.0" },
+  "extensionDependencies": ["Cuteribs.vs-exp-nuget"],
   "activationEvents": ["workspaceContains:**/*.csproj", "onLanguage:csharp"],
   "contributes": {
     "commands": [

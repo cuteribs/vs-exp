@@ -1,0 +1,30 @@
+name: publish
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm run package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: vsix
+          path: packages/*/*.vsix
+      # vs-exp-nuget first: vs-exp-dotnet declares it in extensionDependencies.
+      - run: npx vsce publish --oidc --skip-duplicate --packagePath packages/vs-exp-nuget/*.vsix
+      - run: npx vsce publish --oidc --skip-duplicate --packagePath packages/vs-exp-dotnet/*.vsix

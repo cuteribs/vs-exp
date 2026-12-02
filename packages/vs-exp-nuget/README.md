@@ -37,4 +37,5 @@ Every `dotnet` call and HTTP request is written to the **VS Experience for NuGet
 
 ## Requirements
 
-.NET SDK 8.0.200 or newer (`dotnet package search`).
+- VS Code 1.108 or newer
+- .NET SDK 8.0.200 or newer (`dotnet package search`)

@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| Extension id | `vs-exp-nuget` (publisher `vsexp-mock` — **TODO(publisher)**: replace before publishing) |
+| Extension id | `Cuteribs.vs-exp-nuget` |
 | Public API | command `nugetManager.open(csprojUri?: Uri)` |
 | Dependencies | none (runtime npm deps: zero) |
 | Consumers | [VS Experience for .NET](../vs-exp-dotnet/DESIGN.md) calls `nugetManager.open` from its *NuGet* menu item |

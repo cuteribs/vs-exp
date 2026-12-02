@@ -18,7 +18,7 @@ Right-click a `.csproj` (or the folder containing it) in Explorer:
 | Clean | delete `bin/` and `obj/` |
 | Pack | `dotnet pack -c Release -p:PackageVersion=<prompt>` |
 | Test | `dotnet test` (test projects only) |
-| NuGet | open [VS Experience for NuGet](https://marketplace.visualstudio.com/items?itemName=vsexp-mock.vs-exp-nuget) |
+| NuGet | open [VS Experience for NuGet](https://marketplace.visualstudio.com/items?itemName=Cuteribs.vs-exp-nuget) |
 | User Secrets | open `secrets.json`, initialising `UserSecretsId` if missing |
 
 While a command runs the status bar shows progress and a **Stop** button:
@@ -34,6 +34,7 @@ In `.cs` editors the title bar gets **Format** and **Collapse** buttons:
 
 ## Requirements
 
+- VS Code 1.108 or newer
 - .NET SDK
 - **VS Experience for NuGet** extension (installed automatically)
 - A C# formatter (e.g. the C# extension) for **Format**

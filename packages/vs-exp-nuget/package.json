@@ -3,10 +3,32 @@
   "displayName": "VS Experience for NuGet",
   "description": "Visual Studio style NuGet Package Manager for VS Code (Browse / Installed / Details / README).",
   "version": "0.1.0",
-  "publisher": "vsexp-mock",
+  "publisher": "Cuteribs",
   "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#004880",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cuteribs/vs-exp.git",
+    "directory": "packages/vs-exp-nuget"
+  },
+  "bugs": {
+    "url": "https://github.com/cuteribs/vs-exp/issues"
+  },
+  "homepage": "https://github.com/cuteribs/vs-exp/tree/main/packages/vs-exp-nuget#readme",
+  "keywords": [
+    "nuget",
+    "package manager",
+    "dotnet",
+    ".net",
+    "csproj",
+    "visual studio"
+  ],
   "engines": {
-    "vscode": "^1.90.0"
+    "vscode": "^1.108.0"
   },
   "categories": [
     "Other"
@@ -15,28 +37,56 @@
   "main": "./dist/extension.js",
   "contributes": {
     "commands": [
-      { "command": "nugetManager.open", "title": "Manage NuGet Packages", "category": "NuGet", "icon": "$(package)" },
-      { "command": "nugetManager.refreshProjects", "title": "Refresh Projects", "category": "NuGet", "icon": "$(refresh)" }
+      {
+        "command": "nugetManager.open",
+        "title": "Manage NuGet Packages",
+        "category": "NuGet",
+        "icon": "$(package)"
+      },
+      {
+        "command": "nugetManager.refreshProjects",
+        "title": "Refresh Projects",
+        "category": "NuGet",
+        "icon": "$(refresh)"
+      }
     ],
     "viewsContainers": {
       "activitybar": [
-        { "id": "nugetManager", "title": "NuGet", "icon": "$(package)" }
+        {
+          "id": "nugetManager",
+          "title": "NuGet",
+          "icon": "$(package)"
+        }
       ]
     },
     "views": {
       "nugetManager": [
-        { "id": "nugetManager.projects", "name": "Projects" }
+        {
+          "id": "nugetManager.projects",
+          "name": "Projects"
+        }
       ]
     },
     "viewsWelcome": [
-      { "view": "nugetManager.projects", "contents": "No .csproj found in the workspace." }
+      {
+        "view": "nugetManager.projects",
+        "contents": "No .csproj found in the workspace."
+      }
     ],
     "menus": {
       "explorer/context": [
-        { "command": "nugetManager.open", "group": "1_dotnet@7", "when": "resourceExtname == .csproj && !dotnetVsExp.active" }
+        {
+          "command": "nugetManager.open",
+          "group": "1_dotnet@7",
+          "when": "resourceExtname == .csproj && !dotnetVsExp.active"
+        }
       ],
       "view/title": [
-        { "command": "nugetManager.refreshProjects", "group": "navigation", "when": "view == nugetManager.projects" }
+        {
+          "command": "nugetManager.refreshProjects",
+          "group": "navigation",
+          "when": "view == nugetManager.projects"
+        }
       ]
     }
   },
@@ -45,9 +95,9 @@
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc -p .",
     "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
-    "package": "vsce package --no-dependencies"
+    "package": "vsce package --no-dependencies --baseContentUrl https://github.com/cuteribs/vs-exp/blob/HEAD/packages/vs-exp-nuget --baseImagesUrl https://github.com/cuteribs/vs-exp/raw/HEAD/packages/vs-exp-nuget"
   },
   "devDependencies": {
-    "@vscode/codicons": "^0.0.36"
+    "@vscode/codicons": "0.0.45"
   }
 }
