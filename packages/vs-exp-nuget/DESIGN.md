@@ -1,11 +1,11 @@
-# NuGet Manager — Design
+# VS Experience for NuGet — Design
 
 > Goal: bring the Visual Studio 2026 NuGet Package Manager experience to VS Code, one `.csproj` at a time.
 > Principle: if the `dotnet` CLI or a VS Code built-in can do it, do not reimplement it.
 
 | | |
 |---|---|
-| Extension id | `nuget-manager` (publisher `vsexp-mock` — **TODO(publisher)**: replace before publishing) |
+| Extension id | `vs-exp-nuget` (publisher `vsexp-mock` — **TODO(publisher)**: replace before publishing) |
 | Public API | command `nugetManager.open(csprojUri?: Uri)` |
 | Dependencies | none (runtime npm deps: zero) |
 | Consumers | [VS Experience for .NET](../vs-exp-dotnet/DESIGN.md) calls `nugetManager.open` from its *NuGet* menu item |
@@ -33,7 +33,7 @@ flowchart LR
 ### Files
 
 ```
-packages/nuget-manager/
+packages/vs-exp-nuget/
 ├─ package.json / esbuild.mjs / README.md / DESIGN.md
 ├─ src/
 │  ├─ extension.ts     # registers nugetManager.open; Activity Bar "Projects" TreeView; QuickPick when no uri
@@ -161,7 +161,7 @@ dotnet list "<csproj>" package --vulnerable --include-transitive [--source <url>
 
 ## 8. Logging
 
-Output channel **NuGet Manager** (exported by `panel.ts`, injected into `cli.setLogger` by `extension.ts`): every `dotnet` invocation logs command line, cwd, full stdout/stderr, elapsed time and non-zero exit codes; the HTTP layer (`makeFetcher(cred, log)`) logs `GET <url> -> <status>`. `cli.ts` / `api.ts` stay vscode-free so unit tests are unaffected.
+Output channel **VS Experience for NuGet** (exported by `panel.ts`, injected into `cli.setLogger` by `extension.ts`): every `dotnet` invocation logs command line, cwd, full stdout/stderr, elapsed time and non-zero exit codes; the HTTP layer (`makeFetcher(cred, log)`) logs `GET <url> -> <status>`. `cli.ts` / `api.ts` stay vscode-free so unit tests are unaffected.
 
 ---
 

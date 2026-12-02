@@ -6,7 +6,7 @@
       "type": "extensionHost",
       "request": "launch",
       "args": [
-        "--extensionDevelopmentPath=${workspaceFolder}/packages/nuget-manager",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/vs-exp-nuget",
         "--extensionDevelopmentPath=${workspaceFolder}/packages/vs-exp-dotnet"
       ],
       "outFiles": ["${workspaceFolder}/packages/*/dist/**/*.js"],

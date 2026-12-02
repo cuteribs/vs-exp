@@ -12,7 +12,7 @@
     "Other"
   ],
   "extensionDependencies": [
-    "vsexp-mock.nuget-manager"
+    "vsexp-mock.vs-exp-nuget"
   ],
   "activationEvents": [
     "workspaceContains:**/*.csproj",

@@ -1,4 +1,4 @@
-# NuGet Manager
+# VS Experience for NuGet
 
 Visual Studio 2026 style **NuGet Package Manager** for VS Code — Browse, Installed, version picker, details, dependencies and rendered README, all per `.csproj`.
 
@@ -33,7 +33,7 @@ Search and install use the `dotnet` CLI and its credential providers. Details / 
 
 ## Logs
 
-Every `dotnet` call and HTTP request is written to the **NuGet Manager** output channel.
+Every `dotnet` call and HTTP request is written to the **VS Experience for NuGet** output channel.
 
 ## Requirements
 

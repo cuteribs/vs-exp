@@ -1,7 +1,0 @@
-**/*.map
-**/src/**
-**/test/**
-**/tsconfig.json
-**/esbuild.mjs
-DESIGN.md
-images/README.txt

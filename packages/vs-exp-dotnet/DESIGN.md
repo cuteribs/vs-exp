@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | Extension id | `vs-exp-dotnet` (publisher `vsexp-mock` — **TODO(publisher)**: replace before publishing, also in `extensionDependencies`) |
-| Dependencies | `extensionDependencies: ["vsexp-mock.nuget-manager"]` — see [NuGet Manager](../nuget-manager/DESIGN.md); runtime npm deps: zero |
+| Dependencies | `extensionDependencies: ["vsexp-mock.vs-exp-nuget"]` — see [VS Experience for NuGet](../vs-exp-nuget/DESIGN.md); runtime npm deps: zero |
 | Requirements | .NET SDK; *Format* needs a C# formatter (C# extension) |
 | Settings | none |
 
@@ -21,7 +21,7 @@ flowchart LR
   EXP[Explorer context menu] --> CMD[commands/project.ts]
   EDT[.cs editor title bar] --> ECMD[commands/editor.ts]
   CMD --> BG[dotnet.ts<br/>background spawn → Output '.NET' + status-bar progress / Stop]
-  CMD -->|executeCommand nugetManager.open| NM[NuGet Manager]
+  CMD -->|executeCommand nugetManager.open| NM[VS Experience for NuGet]
   PRJ[projects.ts<br/>csproj index → context keys] --> EXP
   BG --> DOTNET[dotnet CLI]
 ```
@@ -50,7 +50,7 @@ packages/vs-exp-dotnet/
 |---|---|---|
 | `dotnetVsExp.csprojFolders` | `string[]` | folders that directly contain a `.csproj` |
 | `dotnetVsExp.testProjects` | `string[]` | test-project `.csproj` paths and their folders |
-| `dotnetVsExp.active` | `boolean` | set on activation; lets NuGet Manager hide its own menu item |
+| `dotnetVsExp.active` | `boolean` | set on activation; lets vs-exp-nuget hide its own menu item |
 
 `projects.ts`: `findFiles('**/*.csproj')` on startup + `FileSystemWatcher`. Test-project detection is a regex over the file text (no MSBuild evaluation), any of:
 - `<PackageReference Include="Microsoft.NET.Test.Sdk"`
@@ -109,7 +109,7 @@ All `dotnet` commands go through `dotnet.ts`: background `spawn`, no terminal. s
   "name": "vs-exp-dotnet",
   "displayName": "VS Experience for .NET",
   "engines": { "vscode": "^1.90.0" },
-  "extensionDependencies": ["vsexp-mock.nuget-manager"],
+  "extensionDependencies": ["vsexp-mock.vs-exp-nuget"],
   "activationEvents": ["workspaceContains:**/*.csproj", "onLanguage:csharp"],
   "contributes": {
     "commands": [
@@ -156,13 +156,13 @@ All `dotnet` commands go through `dotnet.ts`: background `spawn`, no terminal. s
 
 ## 8. Explicitly out of scope (YAGNI)
 
-Sync Namespaces (removed), own C# formatter / folding, shared npm package with NuGet Manager, user settings, menu icons (VS Code never renders icons in `explorer/context`).
+Sync Namespaces (removed), own C# formatter / folding, shared npm package with vs-exp-nuget, user settings, menu icons (VS Code never renders icons in `explorer/context`).
 
 ## 9. Decisions
 
 | Decision | Outcome |
 |---|---|
-| Split | NuGet Manager is a separate extension; the only coupling is the `nugetManager.open(uri)` command |
+| Split | VS Experience for NuGet is a separate extension; the only coupling is the `nugetManager.open(uri)` command |
 | Pack configuration | `-c Release` |
 | Execution | background `spawn` + Output channel + status-bar progress, no terminal |
 | Multi-target Run | `-getProperty:TargetFrameworks` + QuickPick |

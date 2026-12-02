@@ -4,7 +4,7 @@ import { Cli, Installed, InstalledPackage, Source, parseNuspecDescription } from
 import { Api, HttpError, makeFetcher } from './api';
 import { getCredential, retryCredential } from './credentials';
 
-export const output = vscode.window.createOutputChannel('NuGet Manager');
+export const output = vscode.window.createOutputChannel('VS Experience for NuGet');
 export const ALL_SOURCES = '*';
 const real = (source: string) => (source === ALL_SOURCES ? undefined : source);
 
@@ -163,7 +163,7 @@ class NuGetPanel {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${w.cspSource} 'unsafe-inline'; font-src ${w.cspSource}; img-src ${w.cspSource} https: data:; script-src 'nonce-${nonce}';">
 <link rel="stylesheet" href="${uri('codicon.css')}">
 <link rel="stylesheet" href="${uri('webview.css')}">
-<title>NuGet Manager</title>
+<title>VS Experience for NuGet</title>
 </head>
 <body>
 <div id="app"></div>

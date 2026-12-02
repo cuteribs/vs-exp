@@ -1,6 +1,6 @@
 {
-  "name": "nuget-manager",
-  "displayName": "NuGet Manager",
+  "name": "vs-exp-nuget",
+  "displayName": "VS Experience for NuGet",
   "description": "Visual Studio style NuGet Package Manager for VS Code (Browse / Installed / Details / README).",
   "version": "0.1.0",
   "publisher": "vsexp-mock",

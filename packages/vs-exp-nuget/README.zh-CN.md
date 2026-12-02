@@ -1,4 +1,4 @@
-# NuGet Manager
+# VS Experience for NuGet
 
 把 Visual Studio 2026 的 **NuGet 包管理器**体验带到 VS Code：Browse、Installed、版本选择、详情、依赖和 README 渲染，按 `.csproj` 逐项目管理。
 
@@ -33,7 +33,7 @@
 
 ## 日志
 
-所有 `dotnet` 调用与 HTTP 请求都输出到 **NuGet Manager** 输出频道。
+所有 `dotnet` 调用与 HTTP 请求都输出到 **VS Experience for NuGet** 输出频道。
 
 ## 环境要求
 
