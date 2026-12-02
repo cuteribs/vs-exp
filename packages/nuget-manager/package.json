@@ -1,0 +1,53 @@
+{
+  "name": "nuget-manager",
+  "displayName": "NuGet Manager",
+  "description": "Visual Studio style NuGet Package Manager for VS Code (Browse / Installed / Details / README).",
+  "version": "0.1.0",
+  "publisher": "vsexp-mock",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "nugetManager.open", "title": "Manage NuGet Packages", "category": "NuGet", "icon": "$(package)" },
+      { "command": "nugetManager.refreshProjects", "title": "Refresh Projects", "category": "NuGet", "icon": "$(refresh)" }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "nugetManager", "title": "NuGet", "icon": "$(package)" }
+      ]
+    },
+    "views": {
+      "nugetManager": [
+        { "id": "nugetManager.projects", "name": "Projects" }
+      ]
+    },
+    "viewsWelcome": [
+      { "view": "nugetManager.projects", "contents": "No .csproj found in the workspace." }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "nugetManager.open", "group": "1_dotnet@7", "when": "resourceExtname == .csproj && !dotnetVsExp.active" }
+      ],
+      "view/title": [
+        { "command": "nugetManager.refreshProjects", "group": "navigation", "when": "view == nugetManager.projects" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p .",
+    "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@vscode/codicons": "^0.0.36"
+  }
+}

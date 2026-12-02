@@ -1,0 +1,67 @@
+{
+  "name": "vs-exp-dotnet",
+  "displayName": "VS Experience for .NET",
+  "description": "Visual Studio 2026 style .NET project commands for VS Code: Run, Build, Pack, Test, User Secrets, NuGet.",
+  "version": "0.1.0",
+  "publisher": "vsexp-mock",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionDependencies": [
+    "vsexp-mock.nuget-manager"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.csproj",
+    "onLanguage:csharp"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "dotnetVsExp.header", "title": "VS Experience for .NET", "enablement": "false" },
+      { "command": "dotnetVsExp.run", "title": "Run", "category": ".NET" },
+      { "command": "dotnetVsExp.runWith", "title": "Run with...", "category": ".NET" },
+      { "command": "dotnetVsExp.build", "title": "Build", "category": ".NET" },
+      { "command": "dotnetVsExp.clean", "title": "Clean", "category": ".NET" },
+      { "command": "dotnetVsExp.pack", "title": "Pack", "category": ".NET" },
+      { "command": "dotnetVsExp.test", "title": "Test", "category": ".NET" },
+      { "command": "dotnetVsExp.nuget", "title": "NuGet", "category": ".NET" },
+      { "command": "dotnetVsExp.userSecrets", "title": "User Secrets", "category": ".NET" },
+      { "command": "dotnetVsExp.stop", "title": "Stop Running Task", "category": ".NET" },
+      { "command": "dotnetVsExp.format", "title": "Format Document", "icon": "$(symbol-keyword)" },
+      { "command": "dotnetVsExp.collapse", "title": "Collapse All", "icon": "$(fold)" }
+    ],
+    "menus": {
+      "commandPalette": [
+        { "command": "dotnetVsExp.header", "when": "false" },
+        { "command": "dotnetVsExp.format", "when": "false" },
+        { "command": "dotnetVsExp.collapse", "when": "false" }
+      ],
+      "explorer/context": [
+        { "command": "dotnetVsExp.header", "group": "1_dotnet@0", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.run", "group": "1_dotnet@1", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.runWith", "group": "1_dotnet@2", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.build", "group": "1_dotnet@3", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.clean", "group": "1_dotnet@4", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.pack", "group": "1_dotnet@5", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.test", "group": "1_dotnet@6", "when": "resourcePath in dotnetVsExp.testProjects" },
+        { "command": "dotnetVsExp.nuget", "group": "1_dotnet@7", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" },
+        { "command": "dotnetVsExp.userSecrets", "group": "1_dotnet@8", "when": "resourceExtname == .csproj || resourcePath in dotnetVsExp.csprojFolders" }
+      ],
+      "editor/title": [
+        { "command": "dotnetVsExp.format", "group": "navigation@1", "when": "resourceLangId == csharp" },
+        { "command": "dotnetVsExp.collapse", "group": "navigation@2", "when": "resourceLangId == csharp" }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc -p .",
+    "test": "node --test --experimental-strip-types \"test/**/*.test.ts\"",
+    "package": "vsce package --no-dependencies"
+  }
+}
